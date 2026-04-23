@@ -167,12 +167,12 @@ def parse_reply(reply, encoding="UTF-8"):
 
 def get_absolute_path(filename):
     """Returns the absolute path to the given file."""
-    return os.path.dirname(os.path.abspath(filename))
+    pass
 
 
 def display_unicode_item(item):
     """Returns the unicode representation of the item."""
-    return repr(item).decode("unicode_escape").replace("u'", "'").replace('\n', '\\n')
+    pass
 
 
 def write_dict(filename, dictionary):
@@ -238,18 +238,12 @@ def get_dict(filename):
 
 def quote_unicode(text, encoding="utf-8"):
     """urllib2.quote wrapper to handle unicode items."""
-    if isinstance(text, unicode):
-        text = text.encode(encoding)
-
-    return urllib2.quote(text).decode(encoding)
+    pass
 
 
 def unquote_unicode(text, encoding="utf-8"):
     """urllib2.unquote wrapper to handle unicode items."""
-    if isinstance(text, unicode):
-        text = text.encode(encoding)
-
-    return urllib2.unquote(text).decode(encoding)
+    pass
 
 
 PUNCTUATIONS = ".!?:,;)]} \n"
@@ -277,25 +271,4 @@ def split_text(text, max_chunk, punctuations=PUNCTUATIONS):
         Exception, AssertionError
 
     """
-    assert isinstance(text, unicode)
-    assert max_chunk > 0
-
-    start = 0
-
-    while start < len(text):
-        end = start + max_chunk
-
-        if len(text[start: end]) >= max_chunk:
-            for punctuation in punctuations:
-                pindex = text.rfind(punctuation, start, end)
-
-                if pindex != -1:
-                    break
-            else:
-                raise Exception("Could not split text")
-
-            end = pindex + len(punctuation)
-
-        yield text[start: end]
-
-        start = end
+    pass

@@ -96,26 +96,7 @@ class ProxySelector(object):
 
     def get_proxy(self):
         """Returns a proxy back to the user."""
-        self.logger.info("Retrieving proxy")
-
-        if self._proxy is not None:
-            return self._proxy
-
-        if self._proxy_list:
-            if self._random_selection:
-                return random.choice(self._proxy_list)
-
-            if self._proxy_counter == len(self._proxy_list):
-                self._proxy_counter = 0
-
-            self.logger.debug("Proxy counter: (%s)", self._proxy_counter)
-
-            proxy = self._proxy_list[self._proxy_counter]
-            self._proxy_counter += 1
-
-            return proxy
-
-        return None
+        pass
 
     def remove_proxy(self, proxy):
         """Removes the given proxy from the ProxySelector.
@@ -127,49 +108,12 @@ class ProxySelector(object):
             True on success else False.
 
         """
-        self.logger.debug("Removing proxy: %r", proxy)
-
-        removed = False
-
-        if self._prevent_fallback:
-            # Only remove the proxy from the list if there are two or more
-            # items in the list or the user defined proxy is set
-            if proxy in self._proxy_list and (len(self._proxy_list) > 1 or self._proxy is not None):
-                if self._proxy_list.index(proxy) < self._proxy_counter:
-                    self._proxy_counter -= 1
-
-                self._proxy_list.remove(proxy)
-                removed = True
-
-            # Only remove the user specified proxy if there
-            # is at least one item in the proxy list
-            if proxy == self._proxy and self._proxy_list:
-                self._proxy = None
-                removed = True
-        else:
-            if proxy in self._proxy_list:
-                if self._proxy_list.index(proxy) < self._proxy_counter:
-                    self._proxy_counter -= 1
-
-                self._proxy_list.remove(proxy)
-                removed = True
-
-            if proxy == self._proxy:
-                self._proxy = None
-                removed = True
-
-        self.logger.debug("Proxy removed: %r", removed)
-
-        return removed
+        pass
 
     @staticmethod
     def is_valid_proxy(proxy):
         """Static method to check if the given proxy is valid."""
-        if not isinstance(proxy, basestring):
-            return False
-
-        return (ProxySelector._is_valid_ipv4(proxy) or
-                ProxySelector._is_valid_ipv6(proxy))
+        pass
 
     @staticmethod
     def _is_valid_ipv4(address):
@@ -180,24 +124,12 @@ class ProxySelector(object):
             format and not if it's a network, broadcast, etc..
 
         """
-        if not _IPV4_REGEXP.match(address):
-            return False
-
-        ip_addr, port = address.split(':')
-
-        for octet in ip_addr.split('.'):
-            if int(octet) > 255 or int(octet) < 0:
-                return False
-
-        if int(port) < 1 or int(port) > 65535:
-            return False
-
-        return True
+        pass
 
     @staticmethod
     def _is_valid_ipv6(address):
         #TODO implement it
-        return False
+        pass
 
 
 class UserAgentSelector(object):
@@ -283,22 +215,11 @@ class UserAgentSelector(object):
 
     def get_useragent(self):
         """Returns a user-agent to the user."""
-        self.logger.info("Retrieving user-agent")
-
-        if self._user_agent is not None:
-            return self._user_agent
-
-        if self._user_agent_list:
-            return random.choice(self._user_agent_list)
-
-        return None
+        pass
 
     def _append_to_ua_list(self, ua_list):
         """Append items from the given list to self._user_agent_list."""
-        if ua_list is not None:
-            for user_agent in ua_list:
-                if user_agent and user_agent not in self._user_agent_list:
-                    self._user_agent_list.append(user_agent)
+        pass
 
     def _get_from_http(self):
         """Retrieves a list of user-agents from the internet.
@@ -311,23 +232,4 @@ class UserAgentSelector(object):
             A list with user-agents if successful else None
 
         """
-        self.logger.info("Retrieving user-agents by HTTP")
-
-        reply = None
-
-        try:
-            # The default user-agent from urllib is blocked
-            reply = make_request(self.HTTP_URL, [("User-Agent", self.DEFAULT_UA)])
-        except (HTTPError, URLError, IOError) as error:
-            self.logger.error("Error %s", error)
-
-        if reply is not None:
-            data = parse_reply(reply)
-
-            #print data
-            # Quick dirty filter to get the user-agents
-            user_agents = data.split("textarea")[1].split('>')[1][:-2]
-
-            return [user_agent for user_agent in user_agents.split('\n')]
-
-        return reply
+        pass

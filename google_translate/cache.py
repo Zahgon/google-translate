@@ -78,47 +78,27 @@ class Cache(object):
 
     @property
     def max_size(self):
-        return self._max_size
+        pass
 
     @property
     def valid_period(self):
-        return self._valid_period
+        pass
 
     @valid_period.setter
     def valid_period(self, value):
-        if not isinstance(value, float):
-            raise TypeError(value)
-
-        if value <= 0.0:
-            raise ValueError(value)
-
-        self._valid_period = value
-        self.logger.debug("Valid period changed to: (%s)", value)
+        pass
 
     def has_space(self):
         """Returns True if the cache has not reached the max_size else False."""
-        return len(self._items) < self._max_size
+        pass
 
     def has(self, key):
         """Returns True if the key is in the cache else False."""
-        return key in self._items
+        pass
 
     def get_oldest(self):
         """Returns the oldest key in the cache if one exists else None."""
-        min_timestamp = None
-        min_key = None
-
-        for key in self._items:
-            if min_timestamp is None:
-                min_timestamp = self._items[key][self._TIMESTAMP]
-                min_key = key
-                continue
-
-            if self._items[key][self._TIMESTAMP] < min_timestamp:
-                min_timestamp = self._items[key][self._TIMESTAMP]
-                min_key = key
-
-        return min_key
+        pass
 
     def add(self, key, obj):
         """Add new item to the cache.
@@ -132,17 +112,7 @@ class Cache(object):
             obj (object): Object to store in the cache.
 
         """
-        self.logger.debug("Adding new item to cache, key: %r", key)
-
-        # If key not in cache and the cache is out of space
-        if not key in self._items and len(self._items) == self._max_size:
-            self.logger.warning("Cache out of limit")
-            oldest = self.get_oldest()
-
-            del self._items[oldest]
-            self.logger.debug("Key removed: %r", oldest)
-
-        self._items[key] = [obj, time.time()]
+        pass
 
     def get(self, key):
         """Get item from the cache.
@@ -155,14 +125,7 @@ class Cache(object):
             key (hashable type): Key to search for.
 
         """
-        self.logger.debug("Searching cache for key: %r", key)
-
-        if key in self._items and self._valid_timestamp(key):
-            self.logger.info("Item found in cache")
-            return self._items[key][self._VALUE]
-
-        self.logger.info("Item not in cache")
-        return None
+        pass
 
     def remove_old(self):
         """Remove old items from the cache.
@@ -171,16 +134,7 @@ class Cache(object):
         and returns the number of the items removed.
 
         """
-        self.logger.info("Removing old items from cache")
-        items_removed = 0
-
-        for key in self._items.keys():
-            if not self._valid_timestamp(key):
-                del self._items[key]
-                items_removed += 1
-
-        self.logger.debug("Items removed: (%s)", items_removed)
-        return items_removed
+        pass
 
     def store(self, filename):
         """Store the cache to the given filename.
@@ -189,8 +143,7 @@ class Cache(object):
             True on success else False.
 
         """
-        self.logger.debug("Saving cache state to: %r", filename)
-        return write_dict(filename, self._items)
+        pass
 
     def load(self, filename):
         """Load the cache content from the given filename.
@@ -224,7 +177,7 @@ class Cache(object):
 
     def _valid_timestamp(self, key):
         """Returns True if the given key has a valid timestamp else False."""
-        return time.time() - self._items[key][self._TIMESTAMP] <= self._valid_period
+        pass
 
     def __repr__(self):
         return "%s(%r)" % (self.__class__.__name__, self._items.items())
